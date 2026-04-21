@@ -1,0 +1,30 @@
+.footer {
+    .container {
+        max-width: 1000px;
+
+        .row {
+            --bs-gutter-x: 60px;
+        }
+
+        .footer-nav-links {
+            color: rgba(255, 255, 255, 0.60);
+            line-height: normal;
+        }
+
+        .social-div {
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            max-width: fit-content;
+        }
+
+        .quicklinks {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .footer-bottom {
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+    }
+}

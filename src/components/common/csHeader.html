@@ -1,0 +1,168 @@
+<header>
+  <div class="container">
+    <div class="flex items-center justify-between py-2">
+      <div class="logo-container">
+        <a href="/"><img src="img/header-logo.svg" alt="Salahkaar Logo" class="" /></a>
+      </div>
+
+      <div class="header-top-actions flex items-center gap-6">
+        <nav class="desktop-primary-nav flex gap-6">
+          <a href="#" class="small bold">Home</a>
+          <a href="#" class="small bold">Free Consultation</a>
+        </nav>
+
+        <div
+          class="header-search search-box flex items-center gap-2 overflow-hidden"
+        >
+          <img src="img/search-icon.svg" alt="" />
+          <input
+            type="text"
+            placeholder="Search"
+            class="focus:outline-none w-11"
+          />
+        </div>
+
+        <button
+          class="header-contact-btn primary-btn !px-5 !py-3"
+        >
+          Contact us
+        </button>
+
+        <input type="checkbox" name="check" id="check" />
+
+        <div class="hamburger-menu-container menu-toggle">
+          <div class="hamburger-menu" id="menu-btn">
+            <div></div>
+          </div>
+        </div>
+
+        <!-- <div class="menu-toggle">
+          <button id="menu-btn" class="text-gray-600 focus:outline-none">
+            <svg
+              class="h-8 w-8"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16m-7 6h7"
+              ></path>
+            </svg>
+          </button>
+        </div> -->
+      </div>
+    </div>
+  </div>
+
+  <hr class="hidden md:block border border-[#E5E5E5]" />
+  <div class="header-bottom border-b border-[#E5E5E5]">
+    <div class="container">
+      <nav class="hidden md:flex justify-center gap-8">
+        <div
+          class="bottom-nav-links relative cursor-pointer flex items-center py-4 group"
+          onclick="toggleMegaMenu('about-menu')"
+        >
+          <a href="#" class="small bold transition">About</a>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" class="w-4 h-4 ml-1 transform transition-transform" id="about-arrow">
+            <path d="M4 6L8 10L12 6" stroke="#3F3F3F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <div
+          id="about-menu"
+          class="hidden absolute top-full left-0 w-full bg-white z-50 border-t border-[#E5E5E5]"
+        >
+          <div
+            class="megamenu-container grid grid-cols-2 gap-6"
+          >
+            <div class="flex flex-col gap-4">
+              <p class="small bold grey pb-2 pr-2">
+                About Salahkaar
+              </p>
+              <ul class="flex flex-col gap-4">
+                <li><a href="#" class="small bold pb-1">Firm Overview</a></li>
+                <li><a href="#" class="small bold pb-1">Our Clients</a></li>
+                <li>
+                  <a href="#" class="small bold pb-1"
+                    >Vision, Mission & Values</a
+                  >
+                </li>
+                <li><a href="#" class="small bold pb-1">Why Salahkaar</a></li>
+                <li><a href="#" class="small bold pb-1">Our History</a></li>
+                <li>
+                  <a href="#" class="small bold pb-1">Newsroom & Press</a>
+                </li>
+                <li>
+                  <a href="#" class="small bold pb-1">Leadership & Advisors</a>
+                </li>
+                <li>
+                  <a href="#" class="small bold pb-1">Prestigious Research</a>
+                </li>
+              </ul>
+            </div>
+
+            <div class="flex flex-col gap-4">
+              <p class="small bold grey pb-2 pr-2">
+                ESG & Responsibilities
+              </p>
+              <ul class="flex flex-col gap-4">
+                <li>
+                  <a href="#" class="small bold pb-1">Ethics & Transparency</a>
+                </li>
+                <li><a href="#" class="small bold pb-1">Green World</a></li>
+                <li><a href="#" class="small bold pb-1">Community</a></li>
+              </ul>
+            </div>
+
+            <div class="hidden lg:block flex-1"></div>
+          </div>
+        </div>
+       <div class="bottom-nav-links relative cursor-pointer flex items-center py-4 group">
+          <a href="#" class="small bold transition">HR Consulting</a>
+        </div>
+        <div class="bottom-nav-links relative cursor-pointer flex items-center py-4 group">
+          <a href="#" class="small bold transition">Talent Acquisition</a>
+        </div>
+        <div class="bottom-nav-links relative cursor-pointer flex items-center py-4 group">
+          <a href="#" class="small bold transition">Learning & Education</a>
+        </div>
+        <div class="bottom-nav-links relative cursor-pointer flex items-center py-4 group">
+          <a href="#" class="small bold transition">Learning & Education</a>
+        </div>
+        <div class="bottom-nav-links relative cursor-pointer flex items-center py-4 group">
+          <a href="#" class="small bold transition">Assessment & Analytics</a>
+        </div>
+        <div class="bottom-nav-links relative cursor-pointer flex items-center py-4 group">
+          <a href="#" class="small bold transition">Outsourcing</a>
+        </div>
+        <div class="bottom-nav-links relative cursor-pointer flex items-center py-4 group">
+          <a href="#" class="small bold transition">New Practises</a>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <div
+    id="mobile-menu"
+    class="hidden bg-white border-t border-gray-100 px-4 pt-2 pb-6 space-y-2"
+  >
+    <a
+      href="#"
+      class="block py-2 text-gray-700 font-bold border-b border-gray-50"
+      >Home</a
+    >
+    <a href="#" class="block py-2 text-gray-700">Free Consultation</a>
+    <a href="#" class="block py-2 text-gray-700" id="about-menu">About</a>
+    <a href="#" class="block py-2 text-gray-700">HR Consulting</a>
+    <a href="#" class="block py-2 text-gray-700">Talent Acquisition</a>
+    <a href="#" class="block py-2 text-gray-700">Learning & Education</a>
+    <div class="pt-4">
+      <button class="w-full bg-blue-600 text-white py-2 rounded-lg">
+        Contact us
+      </button>
+    </div>
+  </div>
+</header>

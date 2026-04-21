@@ -1,0 +1,77 @@
+.primary-btn {
+    color: #fff;
+    padding: 16px 24px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    color: #FFF;
+    font-family: $body-font;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 18px; /* 29px */
+    letter-spacing: -0.08px;
+    border-radius: 500px;
+    background: linear-gradient(270deg, rgba(157, 237, 255, 0.00) 7.86%, rgba(157, 237, 255, 0.41) 46.46%, rgba(157, 237, 255, 0.50) 69.1%, rgba(157, 237, 255, 0.29) 92.48%, rgba(157, 237, 255, 0.00) 107.33%), var(--blue-500, #045AD2);
+    background-blend-mode: lighten, normal;
+
+    &:hover {
+        background: linear-gradient(270deg, rgba(157, 237, 255, 0.00) -15.23%, rgba(157, 237, 255, 0.41) 6.3%, rgba(157, 237, 255, 0.50) 25.23%, rgba(157, 237, 255, 0.29) 53.92%, rgba(157, 237, 255, 0.00) 107.33%), var(--blue-600, #0346A4);
+    }
+}
+
+.header-btn {
+    background-color: $primary-color;
+    color: #fff;
+    padding: 20px 56px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    color: #FFF;
+    font-family: $body-font;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 145%; /* 29px */
+    letter-spacing: -0.2px;
+}
+.secondary-btn {
+    display: flex;
+    padding: 12px 16px;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 12px;
+    background: var(--blue-400, #1977FB);
+    color: #FFFFFF;
+    font-family: $body-font;
+    cursor: pointer;
+    font-size: clamp(18px, 4vw, 20px);
+    font-style: normal;
+    font-weight: var(--font-weight-medium, 500);
+    line-height: var(--line-height-Large-Body, 27px);
+}
+
+@media(max-width: 767px) {
+    .secondary-btn {
+        padding: 9px 12px;
+    }
+}
+
+.transparent-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #EA7933;
+    text-align: center;
+    font-family: $body-font;
+    cursor: pointer;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px; /* 150% */
+    letter-spacing: -0.312px;
+}
