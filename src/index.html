@@ -4,7 +4,7 @@
     include "components/common/meta-head.html"
   </head>
 
-  <body>
+  <body class="home">
     include "components/common/csHeader.html"
 
     <div class="sticky-social-tabs" aria-label="Social media links">
@@ -32,7 +32,7 @@
             <div class="hero-overlay"></div>
             <div class="container">
               <div class="hero-slide-inner">
-                <h1 class="banner-title">Just in time Recruitment</h1>
+                <h1 class="banner-title hero-title">Our HR Outsourcing Services</h1>
                 <h6 class="white !mt-4">Get top talent hired in just 3 days</h6>
                 <div class="hero-actions mt-10 flex gap-4 items-center">
                   <a href="#" class="primary-btn">Discover More</a>
@@ -44,12 +44,12 @@
 
           <div
             class="swiper-slide hero-slide"
-            style="background-image: url(&quot;img/hero-banner-img.png&quot;)"
+            style="background-image: url(&quot;img/about-banner.png&quot;)"
           >
             <div class="hero-overlay"></div>
             <div class="container">
               <div class="hero-slide-inner">
-                <h1 class="banner-title">Just in time Recruitment</h1>
+                <h1 class="banner-title hero-title">Just in time Recruitment</h1>
                 <h6 class="white !mt-4">Get top talent hired in just 3 days</h6>
                 <div class="hero-actions mt-10 flex gap-4 items-center">
                   <a href="#" class="primary-btn">Discover More</a>
@@ -389,9 +389,67 @@
           <div>
             <a
               href=""
-              class="small bold color-blue pb-1 border-b-2 border-[#045AD2]"
+              class="read-btn small bold color-blue pb-1 border-b-2 border-[#045AD2]"
+              data-modal="clientsModal"
               >Read more</a
             >
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Popup -->
+      <div id="clientsModal" class="modal-overlay">
+        <div class="modal-content">
+          <button class="modal-close" aria-label="Close modal">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="modal-body">
+            <h2>Client Success Story</h2>
+            
+            <!-- Image Gallery Section -->
+            <div class="modal-gallery">
+              <div class="gallery-main">
+                <img id="mainGalleryImage" src="img/s-1.png" alt="Client gallery image" />
+                <div class="gallery-nav">
+                  <button class="gallery-prev" aria-label="Previous image">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                      <path d="M19 12H5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M12 5L5 12L12 19" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                  <button class="gallery-next" aria-label="Next image">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                      <path d="M5 12H19" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M12 5L19 12L12 19" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              
+              <!-- Thumbnail Gallery -->
+              <div class="gallery-thumbnails">
+                <img src="img/s-1.png" alt="Thumbnail 1" class="gallery-thumbnail active" data-index="0" />
+                <img src="img/s-2.png" alt="Thumbnail 2" class="gallery-thumbnail" data-index="1" />
+                <img src="img/s-3.png" alt="Thumbnail 3" class="gallery-thumbnail" data-index="2" />
+                <img src="img/s-4.png" alt="Thumbnail 4" class="gallery-thumbnail" data-index="3" />
+                <img src="img/s-5.png" alt="Thumbnail 5" class="gallery-thumbnail" data-index="4" />
+                <img src="img/s-6.png" alt="Thumbnail 6" class="gallery-thumbnail" data-index="5" />
+              </div>
+            </div>
+            
+            <p class="modal-client-quote">
+              "Next time I am sure where I have to go for our recruitment and other HR related requirements. In case of such need, I can go to them (Salahkaar Consultants) with my eyes closed with full confidence."
+            </p>
+            <div class="modal-client-info">
+              <p class="modal-company">– World's Leading Pressure Gauges Instrument company</p>
+              <p class="modal-ceo">Tradinco's CEO, Ir. J. C. Geluk</p>
+            </div>
+            <p class="modal-description">
+              At Salahkaar Consultants, we pride ourselves on delivering exceptional recruitment and HR solutions. Our client relationships are built on trust, expertise, and proven results. Whether you're looking for top talent, HR transformation, or strategic consulting, we're here to support your business success.
+            </p>
           </div>
         </div>
       </div>
@@ -847,7 +905,7 @@
         </svg>
         <h3 class="blue !mt-3">Our Services</h3>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
           <div class="consultants-box">
             <div class="img-col overflow-hidden relative">
               <img src="img/s-1.png" loading="lazy" alt="" class="w-full" />
@@ -1333,7 +1391,7 @@
             />
           </div>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-20">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-20">
           <div class="consultants-box">
             <div class="img-col overflow-hidden relative">
               <img src="img/s-1.png" loading="lazy" alt="" class="w-full" />
@@ -1582,7 +1640,7 @@
 
     <section class="consultants-section padding-80 bg-[#FAFAFA]">
       <div class="container">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <div class="consultants-box">
             <div class="img-col overflow-hidden relative">
               <img src="img/s-1.png" loading="lazy" alt="" class="w-full" />
@@ -1851,7 +1909,7 @@
         <h3 class="blue !mt-3">Testimonials</h3>
 
         <div class="custom-swiper-outer mt-12">
-          <div class="swiper testimonialSwiper !pb-12">
+          <div class="swiper reviewSwiper !pb-12">
             <div class="swiper-wrapper">
               <div class="swiper-slide">
                 <div class="testimonial-card">
@@ -2171,7 +2229,7 @@
           </div>
         </div>
         <div class="swiper-nav-buttons">
-          <div class="swiper-button-prev-ne">
+          <div class="swiper-button-prev-be">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="24"
@@ -2195,7 +2253,7 @@
               />
             </svg>
           </div>
-          <div class="swiper-button-next-ne">
+          <div class="swiper-button-next-be">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="24"

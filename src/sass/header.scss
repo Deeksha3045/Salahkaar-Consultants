@@ -3,8 +3,8 @@ header {
   top: 0;
   width: 100%;
   z-index: 1000;
-  transition: top .5s;
-  background:#fff;
+  background: transparent !important;
+  transition: background 0.3s ease;
 
   .container {
     max-width: 100%;
@@ -13,7 +13,6 @@ header {
     .search-box {
       border-radius: 8px;
       border: 1px solid var(--grey-300, #D1D1D1);
-      background: var(--white, #FFF);
       padding: 8px 16px 8px 12px;
     }
   }
@@ -26,6 +25,11 @@ header {
   .desktop-primary-nav {
     display: flex;
     gap: 1.5rem;
+    a {
+      &:hover {
+        color: #045AD2;
+      }
+    }
   }
 
   .header-contact-btn {
@@ -217,3 +221,50 @@ header {
   }
 }
 
+/* When scrolled */
+header.scrolled {
+  background: #fff !important;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+/* For all pages except homepage */
+body:not(.home) header {
+  background: #fff !important;
+}
+
+/* Hide divider + bottom border when transparent */
+header:not(.scrolled) hr {
+  opacity: 0;
+  visibility: hidden;
+}
+
+header:not(.scrolled) .header-bottom {
+  border-bottom: none !important;
+}
+
+/* Show when header becomes white */
+header.scrolled hr {
+  opacity: 1;
+  visibility: visible;
+}
+
+header.scrolled .header-bottom {
+  border-bottom: 1px solid #E5E5E5 !important;
+}
+
+header:not(.scrolled) a {
+  color: #fff;
+}
+
+header.scrolled a {
+  color: #3f3f3f;
+}
+
+header:not(.scrolled) .bottom-nav-links svg path {
+    stroke: #ffffff;
+}
+
+header:not(.scrolled) .bottom-nav-links:hover svg path,
+header:not(.scrolled) .bottom-nav-links.active svg path {
+    stroke: #045AD2;
+}

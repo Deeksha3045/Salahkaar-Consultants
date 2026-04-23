@@ -131,96 +131,54 @@
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 
 <script>
-  const buttons = document.querySelectorAll(".faq-btn");
+  document.addEventListener("DOMContentLoaded", function () {
+    const header = document.querySelector("header");
 
-  buttons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const content = btn.nextElementSibling;
-      const arrow = btn.querySelector(".arrow");
-
-      const isOpen = content.style.maxHeight;
-
-      // Close all
-      document.querySelectorAll(".faq-content").forEach((c) => {
-        c.style.maxHeight = null;
+    // Only run scroll effect on homepage
+    if (document.body.classList.contains("home")) {
+      window.addEventListener("scroll", function () {
+        if (window.scrollY > 0) {
+          header.classList.add("scrolled");
+        } else {
+          header.classList.remove("scrolled");
+        }
       });
-
-      document.querySelectorAll(".arrow").forEach((a) => {
-        a.classList.remove("rotate-180");
-      });
-
-      // Open clicked (if not already open)
-      if (!isOpen) {
-        content.style.maxHeight = content.scrollHeight + "px";
-        arrow.classList.add("rotate-180");
-      }
-    });
+    } else {
+      // Other pages always white
+      header.classList.add("scrolled");
+    }
   });
 </script>
 
 <script>
   document.addEventListener("DOMContentLoaded", function () {
-    const items = document.querySelectorAll(".accordion-item");
+    const header = document.querySelector("header");
+    const firstSection = document.querySelector("section");
 
-    items.forEach((item) => {
-      const button = item.querySelector(".accordion-toggle");
-      const content = item.querySelector(".accordion-content");
+    if (!header) return;
 
-      button.addEventListener("click", () => {
-        const isOpen = content.classList.contains("max-h-[500px]");
+    // ✅ Check if homepage
+    const isHomePage = document.body.classList.contains("home");
 
-        document.querySelectorAll(".accordion-item").forEach((i) => {
-          i.classList.remove("is-open");
+    if (isHomePage && firstSection) {
+      // 👉 Only homepage gets scroll behavior
+      function handleScroll() {
+        const sectionBottom =
+          firstSection.offsetTop + firstSection.offsetHeight;
 
-          const accordionButton = i.querySelector(".accordion-toggle");
-          if (accordionButton) {
-            accordionButton.setAttribute("aria-expanded", "false");
-          }
-        });
-
-        document.querySelectorAll(".accordion-content").forEach((c) => {
-          c.classList.remove("max-h-[500px]");
-          c.classList.add("max-h-0");
-        });
-
-        if (!isOpen) {
-          item.classList.add("is-open");
-          button.setAttribute("aria-expanded", "true");
-          content.classList.remove("max-h-0");
-          content.classList.add("max-h-[500px]");
+        if (window.scrollY >= sectionBottom - header.offsetHeight) {
+          header.classList.add("scrolled");
+        } else {
+          header.classList.remove("scrolled");
         }
-      });
-    });
-  });
-</script>
+      }
 
-<script>
-  const heroSwiper = new Swiper(".heroSwiper", {
-    loop: false,
-    speed: 900,
-    // autoplay: {
-    //   delay: 5000,
-    //   disableOnInteraction: false,
-    // },
-    navigation: {
-      nextEl: ".hero-swiper-next",
-      prevEl: ".hero-swiper-prev",
-    },
-  });
-</script>
-
-<script>
-  const logoSwiper = new Swiper(".logoSwiper", {
-    loop: true,
-    speed: 2000, // controls smooth continuous movement
-    slidesPerView: "auto",
-    spaceBetween: 16,
-    allowTouchMove: false, // disable drag for pure marquee feel
-
-    autoplay: {
-      delay: 0, // IMPORTANT: no delay = continuous
-      disableOnInteraction: false,
-    },
+      window.addEventListener("scroll", handleScroll);
+      handleScroll();
+    } else {
+      // 👉 All other pages = always white
+      header.classList.add("scrolled");
+    }
   });
 </script>
 
@@ -297,7 +255,148 @@
 </script>
 
 <script>
-  const reviewSwiper = new Swiper(".testimonialSwiper", {
+  const buttons = document.querySelectorAll(".faq-btn");
+
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const content = btn.nextElementSibling;
+      const arrow = btn.querySelector(".arrow");
+
+      const isOpen = content.style.maxHeight;
+
+      // Close all
+      document.querySelectorAll(".faq-content").forEach((c) => {
+        c.style.maxHeight = null;
+      });
+
+      document.querySelectorAll(".arrow").forEach((a) => {
+        a.classList.remove("rotate-180");
+      });
+
+      // Open clicked (if not already open)
+      if (!isOpen) {
+        content.style.maxHeight = content.scrollHeight + "px";
+        arrow.classList.add("rotate-180");
+      }
+    });
+  });
+</script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const items = document.querySelectorAll(".accordion-item");
+
+    items.forEach((item) => {
+      const button = item.querySelector(".accordion-toggle");
+      const content = item.querySelector(".accordion-content");
+
+      button.addEventListener("click", () => {
+        const isOpen = content.classList.contains("max-h-[500px]");
+
+        document.querySelectorAll(".accordion-item").forEach((i) => {
+          i.classList.remove("is-open");
+
+          const accordionButton = i.querySelector(".accordion-toggle");
+          if (accordionButton) {
+            accordionButton.setAttribute("aria-expanded", "false");
+          }
+        });
+
+        document.querySelectorAll(".accordion-content").forEach((c) => {
+          c.classList.remove("max-h-[500px]");
+          c.classList.add("max-h-0");
+        });
+
+        if (!isOpen) {
+          item.classList.add("is-open");
+          button.setAttribute("aria-expanded", "true");
+          content.classList.remove("max-h-0");
+          content.classList.add("max-h-[500px]");
+        }
+      });
+    });
+  });
+</script>
+
+<!-- <script>
+  const heroSwiper = new Swiper(".heroSwiper", {
+    loop: false,
+    speed: 900,
+    // autoplay: {
+    //   delay: 5000,
+    //   disableOnInteraction: false,
+    // },
+    navigation: {
+      nextEl: ".hero-swiper-next",
+      prevEl: ".hero-swiper-prev",
+    },
+  });
+</script> -->
+
+<script>
+  const swiper = new Swiper(".heroSwiper", {
+    loop: true,
+    // effect: "fade",
+    // fadeEffect: { crossFade: true },
+    autoplay: {
+      delay: 5000,
+      disableOnInteraction: false,
+    },
+    navigation: {
+      nextEl: ".hero-swiper-next",
+      prevEl: ".hero-swiper-prev",
+    },
+    on: {
+      init: function () {
+        applyAnimation(this, null);
+      },
+      slideChange: function () {
+        applyAnimation(this, this.previousIndex);
+      },
+    },
+  });
+
+  function applyAnimation(swiper, prevIndex) {
+    const slides = swiper.slides;
+
+    slides.forEach((slide, index) => {
+      const title = slide.querySelector(".hero-title");
+      if (!title) return;
+
+      title.classList.remove("title-in", "title-out");
+
+      if (index === swiper.activeIndex) {
+        // ACTIVE SLIDE → animate IN
+        void title.offsetWidth; // reset animation
+        title.classList.add("title-in");
+      }
+
+      if (prevIndex !== null && index === prevIndex) {
+        // PREVIOUS SLIDE → animate OUT
+        void title.offsetWidth;
+        title.classList.add("title-out");
+      }
+    });
+  }
+</script>
+
+<script>
+  const logoSwiper = new Swiper(".logoSwiper", {
+    loop: true,
+    speed: 2000, // controls smooth continuous movement
+    slidesPerView: "auto",
+    spaceBetween: 16,
+    allowTouchMove: false, // disable drag for pure marquee feel
+
+    autoplay: {
+      delay: 0, // IMPORTANT: no delay = continuous
+      disableOnInteraction: false,
+    },
+  });
+</script>
+
+<script>
+  const testimonialSwiper = new Swiper(".testimonialSwiper", {
     slidesPerView: 1.6,
     spaceBetween: 24,
     navigation: {
@@ -322,13 +421,12 @@
 </script>
 
 <script>
-  const aboutSwiper = new Swiper(".aboutSwiper", {
-    loop: true,
+  const reviewSwiper = new Swiper(".reviewSwiper", {
     slidesPerView: 1.6,
     spaceBetween: 24,
     navigation: {
-      nextEl: ".swiper-button-next-se",
-      prevEl: ".swiper-button-prev-se",
+      nextEl: ".swiper-button-next-be",
+      prevEl: ".swiper-button-prev-be",
     },
     breakpoints: {
       0: {
@@ -341,8 +439,210 @@
         slidesPerView: 1.5,
       },
       1024: {
-        slidesPerView: 3.2,
+        slidesPerView: 2.2,
       },
     },
+  });
+</script>
+
+<script>
+  const aboutSwiper = new Swiper(".aboutSwiper", {
+    slidesPerView: auto,
+    spaceBetween: 24,
+    navigation: {
+      nextEl: ".swiper-button-next-se",
+      prevEl: ".swiper-button-prev-se",
+    },
+  });
+</script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const readingCard = document.querySelector(".reading-card");
+    const tocContainer = document.getElementById("toc-container");
+
+    if (readingCard && tocContainer) {
+      const headings = readingCard.querySelectorAll('h4[id^="toc-"]');
+      const links = [];
+
+      headings.forEach((heading, index) => {
+        const headingText = heading.textContent.trim();
+        const headingId = heading.id;
+
+        const listItem = document.createElement("p");
+        listItem.className = "small";
+
+        const link = document.createElement("a");
+        link.href = `#${headingId}`;
+        link.className = "toc-link block text-black hover:text-[#8F8F8F]";
+        link.textContent = headingText;
+
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          const el = document.getElementById(headingId);
+
+          if (el) {
+            window.scrollTo({
+              top: el.offsetTop - 140,
+              behavior: "smooth",
+            });
+          }
+        });
+
+        listItem.appendChild(link);
+        tocContainer.appendChild(listItem);
+
+        links.push(link);
+      });
+
+      // 🔥 Active link on scroll
+      window.addEventListener("scroll", () => {
+        let currentIndex = 0;
+
+        headings.forEach((heading, index) => {
+          const rect = heading.getBoundingClientRect();
+
+          if (rect.top <= 150) {
+            currentIndex = index;
+          }
+        });
+
+        links.forEach((link) => link.classList.remove("active"));
+
+        if (links[currentIndex]) {
+          links[currentIndex].classList.add("active");
+        }
+      });
+    }
+  });
+</script>
+
+<script>
+  const modalTriggers = document.querySelectorAll("[data-modal]");
+  const modals = document.querySelectorAll(".modal-overlay");
+
+  modalTriggers.forEach((trigger) => {
+    trigger.addEventListener("click", (e) => {
+      e.preventDefault();
+      const modalId = trigger.getAttribute("data-modal");
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.classList.add("active");
+        document.body.style.overflow = "hidden";
+      }
+    });
+  });
+
+  modals.forEach((modal) => {
+    const closeBtn = modal.querySelector(".modal-close");
+
+    if (closeBtn) {
+      closeBtn.addEventListener("click", () => {
+        modal.classList.remove("active");
+        document.body.style.overflow = "auto";
+      });
+    }
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        modal.classList.remove("active");
+        document.body.style.overflow = "auto";
+      }
+    });
+  });
+
+  // Gallery functionality inside modal
+  const galleryImages = [
+    "img/s-1.png",
+    "img/s-2.png",
+    "img/s-3.png",
+    "img/s-4.png",
+    "img/s-5.png",
+    "img/s-6.png",
+  ];
+  let currentImageIndex = 0;
+
+  const mainGalleryImage = document.getElementById("mainGalleryImage");
+  const galleryPrev = document.querySelector(".gallery-prev");
+  const galleryNext = document.querySelector(".gallery-next");
+  const galleryThumbnails = document.querySelectorAll(".gallery-thumbnail");
+
+  const updateGallery = (index) => {
+    currentImageIndex = (index + galleryImages.length) % galleryImages.length;
+    mainGalleryImage.src = galleryImages[currentImageIndex];
+
+    // Update active thumbnail
+    galleryThumbnails.forEach((thumb) => thumb.classList.remove("active"));
+    galleryThumbnails[currentImageIndex].classList.add("active");
+  };
+
+  if (galleryPrev) {
+    galleryPrev.addEventListener("click", () => {
+      updateGallery(currentImageIndex - 1);
+    });
+  }
+
+  if (galleryNext) {
+    galleryNext.addEventListener("click", () => {
+      updateGallery(currentImageIndex + 1);
+    });
+  }
+
+  // Thumbnail click handler
+  galleryThumbnails.forEach((thumbnail) => {
+    thumbnail.addEventListener("click", () => {
+      const index = parseInt(thumbnail.getAttribute("data-index"));
+      updateGallery(index);
+    });
+  });
+</script>
+
+<script>
+  const accordionToggles = document.querySelectorAll(".accordion-toggle");
+  accordionToggles.forEach((toggle) => {
+    toggle.addEventListener("click", () => {
+      const accordionItem = toggle.closest(".accordion-item");
+      const content = accordionItem.querySelector(".accordion-content");
+      const isOpen = toggle.getAttribute("aria-expanded") === "true";
+      const icon = toggle.querySelector(".accordion-icon");
+
+      if (isOpen) {
+        // Close the item
+        content.style.maxHeight = "0";
+        content.style.marginTop = '0';
+        toggle.setAttribute("aria-expanded", "false");
+        accordionItem.classList.remove("is-open");
+        if (icon) {
+          icon.style.transform = "rotate(0deg)";
+        }
+      } else {
+        // Close all other accordions
+        accordionToggles.forEach((otherToggle) => {
+          if (
+            otherToggle !== toggle &&
+            otherToggle.getAttribute("aria-expanded") === "true"
+          ) {
+            const otherItem = otherToggle.closest(".accordion-item");
+            const otherContent = otherItem.querySelector(".accordion-content");
+            const otherIcon = otherToggle.querySelector(".accordion-icon");
+            otherContent.style.maxHeight = "0";
+            otherContent.style.marginTop = '0';
+            otherToggle.setAttribute("aria-expanded", "false");
+            otherItem.classList.remove("is-open");
+            if (otherIcon) {
+              otherIcon.style.transform = "rotate(0deg)";
+            }
+          }
+        });
+        // Open the item
+        content.style.maxHeight = content.scrollHeight + "px";
+        content.style.marginTop = "24px";
+        toggle.setAttribute("aria-expanded", "true");
+        accordionItem.classList.add("is-open");
+        if (icon) {
+          icon.style.transform = "rotate(180deg)";
+        }
+      }
+    });
   });
 </script>

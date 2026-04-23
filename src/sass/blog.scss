@@ -1,0 +1,164 @@
+.blog-banner {
+  background: url("../img/blog-banner.png") no-repeat center center;
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 116px;
+  padding-top: 24px !important;
+
+  @media (max-width: 1025px) {
+    margin-top: 66px;
+  }
+
+  @media (max-width: 767px) {
+    margin-top: 61px;
+  }
+}
+
+.blog-card {
+  padding: 24px;
+  border-radius: 16px;
+  border: 1px solid var(--grey-200, #e5e5e5);
+  background: #fff;
+
+  &:hover {
+    background: #edf1f7;
+    box-shadow:
+      0 10px 15px -3px rgba(0, 0, 0, 0.1),
+      0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  }
+}
+
+.blog-single-banner {
+    .container {
+        max-width: 1160px !important;
+        width: 100%;
+        margin: auto;
+    }
+}
+
+.content-section .container .toc-link {
+  color: #000;
+  font-size: 14px !important;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  transition: all 0.3s ease;
+}
+
+/* Hover */
+.content-section .container .toc-link:hover {
+  color: #8F8F8F;
+}
+
+/* Active (selected section) */
+.content-section .container .toc-link.active {
+  color: #5144E0;
+  font-weight: 600;
+}
+
+/* 🔥 Prevent hover overriding active */
+.content-section .container .toc-link.active:hover {
+  color: #5144E0;
+}
+.content-section .container .reading-card {
+  word-break: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+.content-section .container .reading-card h1:first-child,
+.content-section .container .reading-card h2:first-child,
+.content-section .container .reading-card h3:first-child,
+.content-section .container .reading-card h4:first-child,
+.content-section .container .reading-card h5:first-child,
+.content-section .container .reading-card h6:first-child,
+.content-section .container .reading-card p:first-child,
+.content-section .container .reading-card img:first-child {
+  margin-top: 0 !important;
+}
+.content-section .container .reading-card a {
+  color: #2b59ff;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.content-section .container .reading-card a:hover {
+  text-decoration-thickness: 2px;
+}
+.content-section .container .reading-card strong,
+.content-section .container .reading-card b {
+  font-weight: 600;
+}
+.content-section .container .reading-card em,
+.content-section .container .reading-card i {
+  font-style: italic;
+}
+.content-section .container .reading-card h1,
+.content-section .container .reading-card h2,
+.content-section .container .reading-card h3,
+.content-section .container .reading-card h4,
+.content-section .container .reading-card h5,
+.content-section .container .reading-card img {
+    margin-top: 64px !important;
+    text-align: left !important;
+}
+
+.content-section .container .reading-card h6 {
+    margin-top: 24px !important;
+    text-align: left !important;
+}
+
+.content-section .container .reading-card h4 {
+  font-size: clamp(22px, 4vw, 24px);
+  font-weight: 600;
+}
+
+.content-section .container .reading-card h6 {
+  color: #272727;
+  font-size: clamp(18px, 4vw, 20px);
+  font-weight: 500;
+}
+
+.content-section .container .reading-card p {
+  color: #3F3F3F;
+}
+
+.content-section .container .reading-card p,
+.content-section .container .reading-card ul,
+.content-section .container .reading-card ol,
+.content-section .container .reading-card blockquote,
+.content-section .container .reading-card pre,
+.content-section .container .reading-card figure,
+.content-section .container .reading-card table,
+.content-section .container .reading-card hr,
+.content-section .container .reading-card .wp-block-heading {
+  margin-top: 16px !important;
+  text-align: left !important;
+}
+.content-section .container .reading-card img {
+  border-radius: 16px;
+}
+.content-section .container .reading-card ul {
+  list-style: disc;
+}
+.content-section .container .reading-card ol {
+  list-style: decimal;
+}
+.content-section .container .reading-card ul, .content-section .container .reading-card ol {
+  padding-left: 1.5rem !important;
+}
+.content-section .container .reading-card ul li, .content-section .container .reading-card ol li {
+  padding-bottom: 8px;
+  color: #3F3F3F;
+  font-size: clamp(14px, 4vw, 16px);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 25px;
+}
+.content-section .container .reading-card ul li:last-child, .content-section .container .reading-card ol li:last-child {
+  padding-bottom: 0;
+}
+
+.toc-link.active {
+  color: #5144E0;
+  font-weight: 600;
+}

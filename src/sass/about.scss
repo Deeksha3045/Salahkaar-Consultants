@@ -60,6 +60,12 @@
         cursor: pointer;
       }
     }
+
+    @media(max-width: 767px) {
+      .swiper-nav-buttons {
+        display: none;
+      }
+    }
   }
 
   .custom-swiper-outer {
@@ -130,6 +136,52 @@
                 }
             }
         }
+    }
+  }
+}
+
+.about-us-content {
+  .container {
+    .content-col {
+      h2,h3,h4,h5,h6,p {
+        margin: 16px 0;
+        
+        &:first-child {
+          margin: 0;
+        }
+      }
+
+      img {
+        margin: 64px 0;
+        border-radius: 24px;
+        width: 100%;
+      }
+    }
+
+    .related-box {
+      .read-more-btn {
+        .icon {
+          height: 49px;
+          width: 49px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
+
+        &:hover::after {
+          width: 100%;
+        }
+
+        &:hover {
+          .icon { 
+            background: #1977FB;
+          }
+
+          svg.arrow path {
+            stroke: #1977FB;
+          }
+        }
+      }
     }
   }
 }
