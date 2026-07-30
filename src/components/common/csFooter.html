@@ -137,6 +137,11 @@
     // Only run scroll effect on homepage
     if (document.body.classList.contains("home")) {
       window.addEventListener("scroll", function () {
+        // Keep header white while a mega menu is open
+        if (document.querySelector(".bottom-nav-links.active")) {
+          header.classList.add("scrolled");
+          return;
+        }
         if (window.scrollY > 0) {
           header.classList.add("scrolled");
         } else {
@@ -163,6 +168,11 @@
     if (isHomePage && firstSection) {
       // 👉 Only homepage gets scroll behavior
       function handleScroll() {
+        // Keep header white while a mega menu is open
+        if (document.querySelector(".bottom-nav-links.active")) {
+          header.classList.add("scrolled");
+          return;
+        }
         const sectionBottom =
           firstSection.offsetTop + firstSection.offsetHeight;
 
@@ -209,7 +219,41 @@
 </script>
 
 <script>
-  function toggleMegaMenu(menuId) {
+  // White header while a mega menu is open; on close, follow scroll position.
+  // Homepage only — other pages always keep the white header.
+  function updateHeaderForMenu() {
+    const header = document.querySelector("header");
+    if (!header) return;
+    if (!document.body.classList.contains("home")) return;
+    const anyActive = document.querySelector(".bottom-nav-links.active");
+
+    if (anyActive) {
+      // Menu open → force white
+      header.classList.add("scrolled");
+    } else {
+      // Menu closed → let scroll position decide (same logic as scroll handler)
+      const firstSection = document.querySelector("section");
+      let shouldBeWhite;
+      if (firstSection) {
+        const sectionBottom =
+          firstSection.offsetTop + firstSection.offsetHeight;
+        shouldBeWhite = window.scrollY >= sectionBottom - header.offsetHeight;
+      } else {
+        shouldBeWhite = window.scrollY > 0;
+      }
+
+      if (shouldBeWhite) {
+        header.classList.add("scrolled");
+      } else {
+        header.classList.remove("scrolled");
+      }
+    }
+  }
+
+  function toggleMegaMenu(menuId, event) {
+    // Stop the <a href="#"> trigger from jumping the page to the top
+    if (event) event.preventDefault();
+
     const menu = document.getElementById(menuId);
     const arrow = document.getElementById(menuId.replace("-menu", "-arrow"));
 
@@ -228,7 +272,7 @@
       if (arrow) arrow.classList.add("rotate-180");
       navItems.forEach((item) => item.classList.remove("active"));
       const activeLink = document.querySelector(
-        `.bottom-nav-links[onclick="toggleMegaMenu('${menuId}')"]`,
+        `.bottom-nav-links[onclick^="toggleMegaMenu('${menuId}'"]`,
       );
       if (activeLink) activeLink.classList.add("active");
     } else {
@@ -236,6 +280,8 @@
       if (arrow) arrow.classList.remove("rotate-180");
       navItems.forEach((item) => item.classList.remove("active"));
     }
+
+    updateHeaderForMenu();
   }
 
   // Close menu if clicking outside
@@ -250,6 +296,7 @@
       document
         .querySelectorAll(".bottom-nav-links")
         .forEach((item) => item.classList.remove("active"));
+      updateHeaderForMenu();
     }
   });
 </script>
@@ -336,6 +383,7 @@
 <script>
   const swiper = new Swiper(".heroSwiper", {
     loop: true,
+    speed: 1400,
     // effect: "fade",
     // fadeEffect: { crossFade: true },
     autoplay: {
@@ -447,7 +495,7 @@
 
 <script>
   const aboutSwiper = new Swiper(".aboutSwiper", {
-    slidesPerView: auto,
+    slidesPerView: "auto",
     spaceBetween: 24,
     navigation: {
       nextEl: ".swiper-button-next-se",
@@ -636,7 +684,7 @@
         });
         // Open the item
         content.style.maxHeight = content.scrollHeight + "px";
-        content.style.marginTop = "24px";
+        content.style.marginTop = "8px";
         toggle.setAttribute("aria-expanded", "true");
         accordionItem.classList.add("is-open");
         if (icon) {
@@ -645,4 +693,68 @@
       }
     });
   });
+</script>
+
+<!-- ===== Site Search: Google Programmable Search (overlay), driven by the header search field ===== -->
+<style>
+  /* Keep Google's own search box rendered but out of view; the header field drives it.
+     The results overlay is appended to <body> by Google, so it still appears on screen. */
+  #site-gcse {
+    position: absolute;
+    left: -99999px;
+    top: 0;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+</style>
+<div id="site-gcse" aria-hidden="true">
+  <div class="gcse-search"></div>
+</div>
+<script>
+  (function () {
+    // Load Google Programmable Search Engine (same engine ID as salahkaarconsultants.com)
+    var cx = "005125891457702255427:zqvg9xkmffw";
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://cse.google.com/cse.js?cx=" + cx;
+    document.head.appendChild(s);
+
+    // Forward the header search field to Google's box, which opens the results overlay.
+    function runSiteSearch(query) {
+      query = (query || "").trim();
+      if (!query) return;
+      var gInput = document.querySelector("#site-gcse input.gsc-input");
+      if (!gInput) {
+        // CSE not ready yet - retry briefly.
+        setTimeout(function () {
+          runSiteSearch(query);
+        }, 300);
+        return;
+      }
+      gInput.value = query;
+      gInput.dispatchEvent(new Event("input", { bubbles: true }));
+      ["keydown", "keypress", "keyup"].forEach(function (type) {
+        gInput.dispatchEvent(
+          new KeyboardEvent(type, {
+            key: "Enter",
+            code: "Enter",
+            keyCode: 13,
+            which: 13,
+            bubbles: true,
+          })
+        );
+      });
+    }
+
+    // Intercept the header search form submit (Enter key or search-icon click).
+    document.addEventListener("submit", function (e) {
+      var form =
+        e.target && e.target.closest ? e.target.closest("form.header-search") : null;
+      if (!form) return;
+      e.preventDefault();
+      var field = form.querySelector('input[name="s"]');
+      runSiteSearch(field ? field.value : "");
+    });
+  })();
 </script>

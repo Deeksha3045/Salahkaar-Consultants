@@ -2,7 +2,10 @@
   <div class="container">
     <div class="flex items-center justify-between py-2">
       <div class="logo-container">
-        <a href="/"><img src="img/header-logo.svg" alt="Salahkaar Logo" class="" /></a>
+        <a href="/">
+          <img src="img/header-logo-white.svg" alt="Salahkaar Logo" class="logo logo-white" />
+          <img src="img/header-logo.svg" alt="Salahkaar Logo" class="logo logo-dark" />
+        </a>
       </div>
 
       <div class="header-top-actions flex items-center gap-6">
@@ -11,16 +14,28 @@
           <a href="#" class="small bold">Free Consultation</a>
         </nav>
 
-        <div
-          class="header-search search-box flex items-center gap-2 overflow-hidden"
+        <!-- Search: on Enter or icon click this opens the Google Programmable Search
+             results overlay (wired up in csFooter.html). action="/" is a no-JS fallback. -->
+        <form
+          action="/"
+          method="get"
+          role="search"
+          class="header-search search-box flex items-center gap-2 overflow-hidden w-[115px]"
         >
-          <img src="img/search-icon.svg" alt="" />
+          <button
+            type="submit"
+            aria-label="Search"
+            class="flex items-center shrink-0 bg-transparent border-0 p-0 cursor-pointer"
+          >
+            <img src="img/search-icon.svg" alt="" />
+          </button>
           <input
             type="text"
+            name="s"
             placeholder="Search"
-            class="focus:outline-none w-11"
+            class="focus:outline-none w-full min-w-0"
           />
-        </div>
+        </form>
 
         <button
           class="header-contact-btn primary-btn !px-5 !py-3"
@@ -60,12 +75,12 @@
   <hr class="hidden md:block border border-[#E5E5E5]" />
   <div class="header-bottom border-b border-[#E5E5E5]">
     <div class="container">
-      <nav class="hidden md:flex justify-center gap-8">
+      <nav class="hidden md:flex gap-8">
         <div
           class="bottom-nav-links relative cursor-pointer flex items-center py-4 group"
-          onclick="toggleMegaMenu('about-menu')"
+          onclick="toggleMegaMenu('about-menu', event)"
         >
-          <a href="#" class="small bold transition">About</a>
+          <a class="small bold transition">About</a>
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" class="w-4 h-4 ml-1 transform transition-transform" id="about-arrow">
             <path d="M4 6L8 10L12 6" stroke="#3F3F3F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>

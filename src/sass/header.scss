@@ -252,12 +252,46 @@ header.scrolled .header-bottom {
   border-bottom: 1px solid #E5E5E5 !important;
 }
 
+/* Logo swap based on header background */
+header .logo-container .logo-dark {
+  display: none;
+}
+
+header:not(.scrolled) .logo-container .logo-white {
+  display: block;
+}
+
+header.scrolled .logo-container .logo-white {
+  display: none;
+}
+
+header.scrolled .logo-container .logo-dark {
+  display: block;
+}
+
 header:not(.scrolled) a {
   color: #fff;
 }
 
 header.scrolled a {
   color: #3f3f3f;
+}
+
+/* Search input color follows header background */
+header:not(.scrolled) .header-search input {
+  color: #fff;
+}
+
+header:not(.scrolled) .header-search input::placeholder {
+  color: #fff;
+}
+
+header.scrolled .header-search input {
+  color: #000;
+}
+
+header.scrolled .header-search input::placeholder {
+  color: #000;
 }
 
 header:not(.scrolled) .bottom-nav-links svg path {

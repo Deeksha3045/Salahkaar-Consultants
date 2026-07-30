@@ -3,7 +3,6 @@
 @import "header";
 @import "footer";
 @import "home";
-@import "contact";
 @import "about";
 @import "blog";
 @import "service";
@@ -133,6 +132,10 @@ h4 {
     &.bold {
         font-weight: 600;
     }
+
+    &.white {
+        color: #fff;
+    }
 }
 
 h6 {
@@ -222,6 +225,10 @@ p {
     margin-top: 60px;
 }
 
+.mt-110 {
+    margin-top: 110px;
+}
+
 .row {
     --bs-gutter-x: 1.5rem;
     --bs-gutter-y: 0;
@@ -238,6 +245,11 @@ p {
     padding-right: calc(var(--bs-gutter-x)* 0.5);
     padding-left: calc(var(--bs-gutter-x)* 0.5);
     // margin-top: var(--bs-gutter-y);
+}
+
+.padding-60 {
+   padding-top: 60px;
+   padding-bottom: 60px; 
 }
 
 .padding-80 {

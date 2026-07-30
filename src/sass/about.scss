@@ -1,12 +1,11 @@
 .about-banner {
-  background: url("../img/about-banner.png") no-repeat center center;
-  background-size: cover;
+  // background: url("../img/about-banner.png") no-repeat center center;
+  // background-size: cover;
+  background-color: #023378;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
-  margin-top: 116px;
-  padding-top: 24px !important;
 
   .bg-overlay {
     position: absolute;
@@ -142,22 +141,6 @@
 
 .about-us-content {
   .container {
-    .content-col {
-      h2,h3,h4,h5,h6,p {
-        margin: 16px 0;
-        
-        &:first-child {
-          margin: 0;
-        }
-      }
-
-      img {
-        margin: 64px 0;
-        border-radius: 24px;
-        width: 100%;
-      }
-    }
-
     .related-box {
       .read-more-btn {
         .icon {

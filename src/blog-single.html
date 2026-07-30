@@ -7,37 +7,41 @@
   <body>
     include "components/common/csHeader.html"
 
-    <section class="blog-single-banner py-10 mt-30">
+    <section class="blog-single-banner mt-110">
       <div class="container">
-        <div class="breadcrum flex flex-wrap items-center gap-1">
-          <a href="/" class="small bold black">Home</a>
-          <img src="img/breadcrum-svg.svg" loading="lazy" alt="" />
-          <a href="/blog" class="small bold black">Blogs</a>
-          <img src="img/breadcrum-svg.svg" loading="lazy" alt="" />
-          <p class="small bold !text-[#0083EE]">
-            Goal Setting – 10 Big Errors that Spoils Everything
-          </p>
-        </div>
+        <div class="py-10">
+          <div class="breadcrum flex flex-wrap items-center gap-1">
+            <a href="/" class="small bold black">Home</a>
+            <img src="img/breadcrum-svg.svg" loading="lazy" alt="" />
+            <a href="/blog" class="small bold black">Blogs</a>
+            <img src="img/breadcrum-svg.svg" loading="lazy" alt="" />
+            <p class="small bold">
+              Goal Setting – 10 Big Errors that Spoils Everything
+            </p>
+          </div>
 
-        <div class="mt-20">
-          <h3>Goal Setting – 10 Big Errors that Spoils Everything</h3>
-          <div class="flex gap-1.5 items-center mt-4">
-            <img src="img/calender-icon.svg" alt="" />
-            <p class="small darkgrey">Nov 18, 2025</p>
+          <div class="mt-4">
+            <h1 class="black">Goal Setting – 10 Big Errors that Spoils Everything</h1>
+            <div class="flex gap-1.5 items-center mt-4">
+              <img src="img/calender-icon.svg" alt="" />
+              <p class="small darkgrey">Nov 18, 2025</p>
+            </div>
           </div>
         </div>
-        <div class="post-bg-img">
-          <img
-            src="img/blog-single-banner.png"
-            loading="lazy"
-            alt=""
-            class="w-full mt-20 rounded-3xl object-cover"
-          />
+      </div>  
+      <div class="container !max-w-[1160px] !w-full !mx-auto">
+          <div class="post-bg-img">
+            <img
+              src="img/blog-single-banner.png"
+              loading="lazy"
+              alt=""
+              class="w-full rounded-lg object-cover"
+            />
+          </div>
         </div>
-      </div>
     </section>
 
-    <section class="content-section padding-80 !pt-0">
+    <section class="content-section padding-80">
       <div class="container">
         <div class="flex flex-col-reverse gap-10 lg:flex-row">
           <div class="w-full lg:max-w-[380px] related-box">
@@ -256,209 +260,356 @@
       </div>
     </section>
 
-    <section class="more-blogs-section padding-80 bg-[#FAFAFA]">
+    <section class="faq-section padding-80 bg-[#045AD2]">
       <div class="container">
-        <h3>Explore more blogs</h3>
+        <div class="content-col">
+          <div class="mb-[30px]">
+            <h3 class="white !mb-2">
+              Frequently Asked Questions - HR Strategy & Design India
+            </h3>
+            <p class="white opacity-80">
+              18 Questions from Indian Business Leaders
+            </p>
+          </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-12">
-          <div class="blog-card">
-            <div class="card-img">
-              <img
-                src="img/blog-card-image.png"
-                loading="lazy"
-                alt=""
-                class="w-full"
-              />
+          <div class="flex flex-col gap-4 mb-[30px]">
+            <p class="white bold !px-4 !py-2 rounded-full bg-[#ffffff1f] w-fit">
+              Strategic - MD / CEO Perspective
+            </p>
+            <div class="accordion-item">
+              <button
+                class="accordion-toggle w-full flex items-start cursor-pointer gap-4"
+                aria-expanded="false"
+              >
+                <p class="bold white !text-left">
+                  What is the duration of a competency mapping project?
+                </p>
+              </button>
+              <div
+                class="accordion-content max-h-0 overflow-hidden transition-all duration-300"
+              >
+                <p class="small white">
+                  Typically 4–12 weeks, depending on roles and project scope.
+                </p>
+              </div>
             </div>
-            <div class="card-detail my-6">
-              <p class="bold grey">
-                Goal Setting – 10 Big Errors that Spoils Everything
-              </p>
-              <p class="small grey !mt-2">
-                Most teams don’t fail because they lack ambition—they fail
-                because of avoidable goal setting errors. These mistakes quietly
-                disrupt execution,
-              </p>
+
+            <div class="accordion-item">
+              <button
+                class="accordion-toggle w-full flex items-start cursor-pointer gap-4"
+                aria-expanded="false"
+              >
+                <p class="bold white !text-left">
+                  What is the investment required for competency mapping
+                  services?
+                </p>
+              </button>
+              <div
+                class="accordion-content max-h-0 overflow-hidden transition-all duration-300"
+              >
+                <p class="small white">
+                  Cost varies based on scope, roles, and assessment depth.
+                </p>
+              </div>
             </div>
-            <div class="flex justify-end">
-              <a href="/" class="primary-btn">Read More</a>
+
+            <div class="accordion-item">
+              <button
+                class="accordion-toggle w-full flex items-start cursor-pointer gap-4"
+                aria-expanded="false"
+              >
+                <p class="bold white !text-left">
+                  Can competency mapping integrate with our existing HR systems?
+                </p>
+              </button>
+              <div
+                class="accordion-content max-h-0 overflow-hidden transition-all duration-300"
+              >
+                <p class="small white">
+                  Yes, it integrates with PMS, training, and recruitment
+                  processes
+                </p>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button
+                class="accordion-toggle w-full flex items-start cursor-pointer gap-4"
+                aria-expanded="false"
+              >
+                <p class="bold white !text-left">
+                  Do you provide support after competency mapping
+                  implementation?
+                </p>
+              </button>
+              <div
+                class="accordion-content max-h-0 overflow-hidden transition-all duration-300"
+              >
+                <p class="small white">
+                  Yes. Post-mapping support includes development planning,
+                  training recommendations, and implementation of
+                  assessment/development centers. Continuous guidance ensures
+                  that competency frameworks are effectively embedded into HR
+                  processes and organizational culture.
+                </p>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button
+                class="accordion-toggle w-full flex items-start cursor-pointer gap-4"
+                aria-expanded="false"
+              >
+                <p class="bold white !text-left">
+                  How do you ensure accurate competency assessment and gap
+                  analysis?
+                </p>
+              </button>
+              <div
+                class="accordion-content max-h-0 overflow-hidden transition-all duration-300"
+              >
+                <p class="small white">
+                  Competency mapping is conducted using a structured methodology
+                  that includes management discussions, competency
+                  identification, competency dictionary creation, and multi-tool
+                  assessment centers. Each competency is evaluated using
+                  multiple tools and assessors to ensure reliability, followed
+                  by a gap analysis to identify development needs.
+                </p>
+              </div>
             </div>
           </div>
 
-          <div class="blog-card">
-            <div class="card-img">
-              <img
-                src="img/blog-card-image.png"
-                loading="lazy"
-                alt=""
-                class="w-full"
-              />
+          <div class="flex flex-col gap-4 mb-[30px]">
+            <p class="white bold !px-4 !py-2 rounded-full bg-[#ffffff1f] w-fit">
+              Financial — CFO Perspective
+            </p>
+            <div class="accordion-item">
+              <button
+                class="accordion-toggle w-full flex items-start cursor-pointer gap-4"
+                aria-expanded="false"
+              >
+                <p class="bold white !text-left">
+                  What is the duration of a competency mapping project?
+                </p>
+              </button>
+              <div
+                class="accordion-content max-h-0 overflow-hidden transition-all duration-300"
+              >
+                <p class="small white">
+                  Typically 4–12 weeks, depending on roles and project scope.
+                </p>
+              </div>
             </div>
-            <div class="card-detail my-6">
-              <p class="bold grey">
-                Goal Setting – 10 Big Errors that Spoils Everything
-              </p>
-              <p class="small grey !mt-2">
-                Most teams don’t fail because they lack ambition—they fail
-                because of avoidable goal setting errors. These mistakes quietly
-                disrupt execution,
-              </p>
+
+            <div class="accordion-item">
+              <button
+                class="accordion-toggle w-full flex items-start cursor-pointer gap-4"
+                aria-expanded="false"
+              >
+                <p class="bold white !text-left">
+                  What is the investment required for competency mapping
+                  services?
+                </p>
+              </button>
+              <div
+                class="accordion-content max-h-0 overflow-hidden transition-all duration-300"
+              >
+                <p class="small white">
+                  Cost varies based on scope, roles, and assessment depth.
+                </p>
+              </div>
             </div>
-            <div class="flex justify-end">
-              <a href="/" class="primary-btn">Read More</a>
+
+            <div class="accordion-item">
+              <button
+                class="accordion-toggle w-full flex items-start cursor-pointer gap-4"
+                aria-expanded="false"
+              >
+                <p class="bold white !text-left">
+                  Can competency mapping integrate with our existing HR systems?
+                </p>
+              </button>
+              <div
+                class="accordion-content max-h-0 overflow-hidden transition-all duration-300"
+              >
+                <p class="small white">
+                  Yes, it integrates with PMS, training, and recruitment
+                  processes
+                </p>
+              </div>
             </div>
           </div>
 
-          <div class="blog-card">
-            <div class="card-img">
-              <img
-                src="img/blog-card-image.png"
-                loading="lazy"
-                alt=""
-                class="w-full"
-              />
+          <div class="flex flex-col gap-4 mb-[30px]">
+            <p class="white bold !px-4 !py-2 rounded-full bg-[#ffffff1f] w-fit">
+              Operational — HR and Execution
+            </p>
+            <div class="accordion-item">
+              <button
+                class="accordion-toggle w-full flex items-start cursor-pointer gap-4"
+                aria-expanded="false"
+              >
+                <p class="bold white !text-left">
+                  What is the duration of a competency mapping project?
+                </p>
+              </button>
+              <div
+                class="accordion-content max-h-0 overflow-hidden transition-all duration-300"
+              >
+                <p class="small white">
+                  Typically 4–12 weeks, depending on roles and project scope.
+                </p>
+              </div>
             </div>
-            <div class="card-detail my-6">
-              <p class="bold grey">
-                Goal Setting – 10 Big Errors that Spoils Everything
-              </p>
-              <p class="small grey !mt-2">
-                Most teams don’t fail because they lack ambition—they fail
-                because of avoidable goal setting errors. These mistakes quietly
-                disrupt execution,
-              </p>
+
+            <div class="accordion-item">
+              <button
+                class="accordion-toggle w-full flex items-start cursor-pointer gap-4"
+                aria-expanded="false"
+              >
+                <p class="bold white !text-left">
+                  What is the investment required for competency mapping
+                  services?
+                </p>
+              </button>
+              <div
+                class="accordion-content max-h-0 overflow-hidden transition-all duration-300"
+              >
+                <p class="small white">
+                  Cost varies based on scope, roles, and assessment depth.
+                </p>
+              </div>
             </div>
-            <div class="flex justify-end">
-              <a href="/" class="primary-btn">Read More</a>
+
+            <div class="accordion-item">
+              <button
+                class="accordion-toggle w-full flex items-start cursor-pointer gap-4"
+                aria-expanded="false"
+              >
+                <p class="bold white !text-left">
+                  Can competency mapping integrate with our existing HR systems?
+                </p>
+              </button>
+              <div
+                class="accordion-content max-h-0 overflow-hidden transition-all duration-300"
+              >
+                <p class="small white">
+                  Yes, it integrates with PMS, training, and recruitment
+                  processes
+                </p>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button
+                class="accordion-toggle w-full flex items-start cursor-pointer gap-4"
+                aria-expanded="false"
+              >
+                <p class="bold white !text-left">
+                  Do you provide support after competency mapping
+                  implementation?
+                </p>
+              </button>
+              <div
+                class="accordion-content max-h-0 overflow-hidden transition-all duration-300"
+              >
+                <p class="small white">
+                  Yes. Post-mapping support includes development planning,
+                  training recommendations, and implementation of
+                  assessment/development centers. Continuous guidance ensures
+                  that competency frameworks are effectively embedded into HR
+                  processes and organizational culture.
+                </p>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button
+                class="accordion-toggle w-full flex items-start cursor-pointer gap-4"
+                aria-expanded="false"
+              >
+                <p class="bold white !text-left">
+                  How do you ensure accurate competency assessment and gap
+                  analysis?
+                </p>
+              </button>
+              <div
+                class="accordion-content max-h-0 overflow-hidden transition-all duration-300"
+              >
+                <p class="small white">
+                  Competency mapping is conducted using a structured methodology
+                  that includes management discussions, competency
+                  identification, competency dictionary creation, and multi-tool
+                  assessment centers. Each competency is evaluated using
+                  multiple tools and assessors to ensure reliability, followed
+                  by a gap analysis to identify development needs.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-4 mb-[30px]">
+            <p class="white bold !px-4 !py-2 rounded-full bg-[#ffffff1f] w-fit">
+              Risk & Transition — Decision Blockers
+            </p>
+            <div class="accordion-item">
+              <button
+                class="accordion-toggle w-full flex items-start cursor-pointer gap-4"
+                aria-expanded="false"
+              >
+                <p class="bold white !text-left">
+                  What is the duration of a competency mapping project?
+                </p>
+              </button>
+              <div
+                class="accordion-content max-h-0 overflow-hidden transition-all duration-300"
+              >
+                <p class="small white">
+                  Typically 4–12 weeks, depending on roles and project scope.
+                </p>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button
+                class="accordion-toggle w-full flex items-start cursor-pointer gap-4"
+                aria-expanded="false"
+              >
+                <p class="bold white !text-left">
+                  What is the investment required for competency mapping
+                  services?
+                </p>
+              </button>
+              <div
+                class="accordion-content max-h-0 overflow-hidden transition-all duration-300"
+              >
+                <p class="small white">
+                  Cost varies based on scope, roles, and assessment depth.
+                </p>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button
+                class="accordion-toggle w-full flex items-start cursor-pointer gap-4"
+                aria-expanded="false"
+              >
+                <p class="bold white !text-left">
+                  Can competency mapping integrate with our existing HR systems?
+                </p>
+              </button>
+              <div
+                class="accordion-content max-h-0 overflow-hidden transition-all duration-300"
+              >
+                <p class="small white">
+                  Yes, it integrates with PMS, training, and recruitment
+                  processes
+                </p>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section class="faq-section padding-120 bg-[#045AD2]">
-      <div class="container">
-          <div class="content-col">
-            <h3 class="white !mb-[30px]">Question & Answers</h3>
-
-            <div class="flex flex-col gap-4">
-                <div
-                  class="accordion-item"
-                >
-                  <button
-                    class="accordion-toggle w-full flex items-start cursor-pointer gap-4"
-                    aria-expanded="false"
-                  >
-                    <p class="bold white !text-left">
-                      What is the duration of a competency mapping project?
-                    </p>
-                  </button>
-                  <div
-                    class="accordion-content max-h-0 overflow-hidden transition-all duration-300"
-                  >
-                    <p class="small white !mt-4">
-                      Typically 4–12 weeks, depending on roles and project
-                      scope.
-                    </p>
-                  </div>
-                </div>
-
-                <div
-                  class="accordion-item"
-                >
-                  <button
-                    class="accordion-toggle w-full flex items-start cursor-pointer gap-4"
-                    aria-expanded="false"
-                  >
-                    <p class="bold white !text-left">
-                      What is the investment required for competency mapping
-                      services?
-                    </p>
-                  </button>
-                  <div
-                    class="accordion-content max-h-0 overflow-hidden transition-all duration-300"
-                  >
-                    <p class="small white !mt-4">
-                      Cost varies based on scope, roles, and assessment depth.
-                    </p>
-                  </div>
-                </div>
-
-                <div
-                  class="accordion-item"
-                >
-                  <button
-                    class="accordion-toggle w-full flex items-start cursor-pointer gap-4"
-                    aria-expanded="false"
-                  >
-                    <p class="bold white !text-left">
-                      Can competency mapping integrate with our existing HR
-                      systems?
-                    </p>
-                  </button>
-                  <div
-                    class="accordion-content max-h-0 overflow-hidden transition-all duration-300"
-                  >
-                    <p class="small white !mt-4">
-                      Yes, it integrates with PMS, training, and recruitment
-                      processes
-                    </p>
-                  </div>
-                </div>
-
-                <div
-                  class="accordion-item"
-                >
-                  <button
-                    class="accordion-toggle w-full flex items-start cursor-pointer gap-4"
-                    aria-expanded="false"
-                  >
-                    <p class="bold white !text-left">
-                      Do you provide support after competency mapping
-                      implementation?
-                    </p>
-                  </button>
-                  <div
-                    class="accordion-content max-h-0 overflow-hidden transition-all duration-300"
-                  >
-                    <p class="small white !mt-4">
-                      Yes. Post-mapping support includes development planning,
-                      training recommendations, and implementation of
-                      assessment/development centers. Continuous guidance
-                      ensures that competency frameworks are effectively
-                      embedded into HR processes and organizational culture.
-                    </p>
-                  </div>
-                </div>
-
-                <div
-                  class="accordion-item"
-                >
-                  <button
-                    class="accordion-toggle w-full flex items-start cursor-pointer gap-4"
-                    aria-expanded="false"
-                  >
-                    <p class="bold white !text-left">
-                      How do you ensure accurate competency assessment and gap
-                      analysis?
-                    </p>
-                  </button>
-                  <div
-                    class="accordion-content max-h-0 overflow-hidden transition-all duration-300"
-                  >
-                    <p class="small white !mt-4">
-                      Competency mapping is conducted using a structured
-                      methodology that includes management discussions,
-                      competency identification, competency dictionary creation,
-                      and multi-tool assessment centers. Each competency is
-                      evaluated using multiple tools and assessors to ensure
-                      reliability, followed by a gap analysis to identify
-                      development needs.
-                    </p>
-                  </div>
-                </div>
-              </div>
-          </div>
       </div>
     </section>
 
